@@ -14,6 +14,8 @@ export type Project = {
   cover: "flow" | "grid" | "contour" | "code";
   /** "contain" shows a logo whole instead of cropping it to fill the frame. */
   imageFit?: "cover" | "contain";
+  /** A demo video shown in the project note in place of the image. */
+  video?: { src: string; poster: string; label: string };
 };
 
 const projects: Project[] = [
@@ -32,6 +34,27 @@ const projects: Project[] = [
       "The club needed a full overhaul of its website to make it modern, responsive, and better at showcasing its events, projects, and resources for students interested in web development.",
     role: "Revamped the entire site alongside one other club member. I owned the backend architecture and database design, and built the front end with React and Tailwind CSS.",
     stack: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Supabase"],
+  },
+  {
+    category: "Voice-Driven Generative UI · Open-Source Fork",
+    cover: "flow",
+    title: "Brain",
+    image: "./assets/brain-logo.svg",
+    imageFit: "contain",
+    alt: "Brain logo: a dark serif B on a rounded orange square",
+    video: {
+      src: "./assets/brain-generative-ui.mp4",
+      poster: "./assets/brain-generative-ui-poster.jpg",
+      label: "Demo: asking Brain a question, the dashboard it builds, and switching between its three layouts",
+    },
+    github: "https://github.com/7shep/newbrain",
+    description:
+      "I gave my fork of Brain, a local Markdown notes app, a UI that builds itself from my voice. I ask a question out loud (or type it), and Brain lays out a dashboard for that exact question from my own notes, with no page designed in advance.",
+    problem:
+      "An answer about my notes shouldn't be a wall of text. Each spoken or typed question gets its own view: progress rings and bars computed from real numbers in my notes (6 of 8 midterm questions redone is 75%), live countdowns to exams that turn amber inside 48 hours, reminders I can add to today's tasks in one click, and links to the exact notes behind the answer.",
+    role:
+      "Brain started as Zac Finkelstein's open-source project (github.com/zacfink/brain); the note format, the local app and its AI chat are his work. I added the voice-driven generative UI on top: a mic button that connects my voice-controls listener and sends what I say to every open Brain tab; the generated Ask view with its stat cards, rings, bars, countdowns, related notes, reminders and mood tint; and three layouts switchable in Settings (a bento grid, a full-width spread, and a hub). One skill file shapes every view, spoken or typed, so changing how it builds dashboards means editing one Markdown file. The model can only read my notes, and the server re-checks everything it returns before anything is drawn.",
+    stack: ["Python", "JavaScript", "HTML / CSS", "Markdown"],
   },
   {
     category: "Agent Tooling · Open Source",

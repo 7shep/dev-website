@@ -55,10 +55,16 @@ function Note({ project, onClose }: { project: Project; onClose: () => void }) {
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close();
       }}>
       <button className="note-close" aria-label="Close project" onClick={() => dialog.current?.close()} autoFocus><TbX aria-hidden /></button>
-      <div className="note-cover">
-        <GenerativeCover seed={project.title} variant={project.cover} label={`Generative frame for ${project.title}`} />
-        <img className="note-photo" data-fit={project.imageFit} src={project.image} alt={project.alt} width="900" height="600" />
-      </div>
+      {project.video ? (
+        <video className="note-video" src={project.video.src} poster={project.video.poster} aria-label={project.video.label}
+          controls muted loop playsInline preload="metadata" width="720" height="1280"
+          autoPlay={!matchMedia("(prefers-reduced-motion: reduce)").matches} />
+      ) : (
+        <div className="note-cover">
+          <GenerativeCover seed={project.title} variant={project.cover} label={`Generative frame for ${project.title}`} />
+          <img className="note-photo" data-fit={project.imageFit} src={project.image} alt={project.alt} width="900" height="600" />
+        </div>
+      )}
       <span className="note-kicker">{project.category}</span>
       <h2 id="project-note-title">{project.title.replace("Project: ", "")}</h2>
       <p className="note-description">{project.description}</p>
@@ -92,7 +98,7 @@ export default function ProjectCollage({ projects }: { projects: Project[] }) {
   return (
     <section id="projects" className="projects-section wrap">
       <div ref={ref} className={`section-heading reveal reveal-top${isVisible ? " visible" : ""}`}>
-        <h2>Selected work</h2><span>Four projects, each framed by a drawing generated from its name.</span>
+        <h2>Selected work</h2><span>Five projects, each framed by a drawing generated from its name.</span>
       </div>
       <div className="gallery">{projects.map((project, index) => <Exhibit key={project.title} project={project} index={index} onOpen={open} />)}</div>
       {selected && <Note project={selected} onClose={close} />}

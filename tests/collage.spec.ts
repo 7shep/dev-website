@@ -4,19 +4,28 @@ test("each exhibit opens its note, focuses Close, and closes on Escape or backdr
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const exhibits = page.locator(".exhibit-button");
-  await expect(exhibits).toHaveCount(4);
-  for (let index = 0; index < 3; index++) {
+  await expect(exhibits).toHaveCount(5);
+  for (let index = 0; index < 5; index++) {
     const exhibit = exhibits.nth(index);
     const title = ((await exhibit.locator(".placard-title").textContent()) ?? "").trim();
     await exhibit.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("heading", { level: 2 })).toHaveText(title);
-    const photo = dialog.locator("img.note-photo");
-    await expect(photo).toHaveJSProperty("complete", true);
-    await expect
-      .poll(() => photo.evaluate((node: HTMLImageElement) => node.naturalWidth))
-      .toBeGreaterThan(0);
+    if (title.startsWith("Brain")) {
+      // Brain's note shows its demo video instead of the framed screenshot.
+      const video = dialog.locator("video.note-video");
+      await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.readyState)).toBeGreaterThan(0);
+      expect(await video.evaluate((node: HTMLVideoElement) => node.paused)).toBe(true);
+      await expect(dialog.getByRole("link", { name: /View source/ })).toHaveAttribute("href", "https://github.com/7shep/newbrain");
+      await expect(dialog).toContainText("zacfink/brain");
+    } else {
+      const photo = dialog.locator("img.note-photo");
+      await expect(photo).toHaveJSProperty("complete", true);
+      await expect
+        .poll(() => photo.evaluate((node: HTMLImageElement) => node.naturalWidth))
+        .toBeGreaterThan(0);
+    }
     await expect(dialog.getByRole("link").first()).toHaveAttribute("href", /^https:/);
     await expect(page.getByRole("button", { name: "Close project" })).toBeFocused();
     if (index === 0) await page.screenshot({ path: "test-results/project-note.png" });
@@ -38,7 +47,7 @@ test("exhibits, about and stack reveal on scroll, with no overflow and visit lin
     await page.keyboard.press("Escape");
 
     const exhibits = page.locator(".exhibit");
-    await expect(exhibits).toHaveCount(4);
+    await expect(exhibits).toHaveCount(5);
     for (const exhibit of await exhibits.all()) {
       await exhibit.scrollIntoViewIfNeeded();
       await expect(exhibit).toHaveClass(/visible/);

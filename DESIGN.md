@@ -27,7 +27,7 @@ Manrope Variable for display and body; IBM Plex Mono for metadata. Both self-hos
 ## Composition
 - **Hero (fixed, do not redesign):** the name in two planes over a live flow-field drawing seeded by "Alex Shepherd". `Shepherd` uses difference blending in dark mode. The pause control (44×44 circle) sits in the hero placard.
 - **Entrance:** at most once per session (sessionStorage `intro-seen`), ≤1.5s, counts 2006 → the current year, and ends on "Alex Shepherd, building since 2006". Any key, click or scroll dismisses it. It is skipped under reduced motion.
-- **Selected work:** four exhibits: wide, an offset pair, wide. Each real screenshot is inset (about 8%) inside a generative mat, and each project has its own variant: QWeb `grid`, MCP-Linter `code` (a code listing with lint squiggles), Universal `flow`, Prospect Predictor `contour` (the `cover` field in Projects.tsx). Square or logo images use `imageFit: "contain"`.
+- **Selected work:** five exhibits: wide, then two offset pairs. Each real screenshot is inset (about 8%) inside a generative mat, and each project has a variant: QWeb `grid`, MCP-Linter `code` (a code listing with lint squiggles), Universal `flow`, Prospect Predictor `contour`, Brain `flow` (the `cover` field in Projects.tsx). Square or logo images use `imageFit: "contain"`. A project with a `video` shows it in the note instead of the framed image (Brain's vertical demo reel).
   - Screenshots are grayscale until hover or focus, and full colour on touch devices.
   - The card button opens a `<dialog>` with the screenshot, idea, role and stack. Visit/Source links sit on the card, outside the button.
   - ↗ is used only for links that leave the site.

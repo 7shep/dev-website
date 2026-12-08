@@ -12,7 +12,8 @@
 .exhibit-1 { grid-column: 1 / -1; }
 .exhibit-2 { grid-column: 1 / 7; }
 .exhibit-3 { grid-column: 7 / 13; margin-top: 120px; }
-.exhibit-4 { grid-column: 1 / -1; }
+.exhibit-4 { grid-column: 1 / 7; }
+.exhibit-5 { grid-column: 7 / 13; margin-top: 120px; }
 
 .exhibit-button {
   display: block;
@@ -44,7 +45,7 @@
   background: var(--surface);
   color: var(--muted);
 }
-.exhibit-1 .exhibit-art, .exhibit-4 .exhibit-art { aspect-ratio: 21 / 9; }
+.exhibit-1 .exhibit-art { aspect-ratio: 21 / 9; }
 
 /* Logos: show them whole on a fixed dark plate (white type needs it in both themes). */
 .exhibit-photo[data-fit="contain"], .note-photo[data-fit="contain"] {
@@ -141,7 +142,7 @@
   transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .exhibit.reveal.visible { opacity: 1; transform: translateY(0); }
-.exhibit-3.reveal { transition-delay: 120ms; }
+.exhibit-3.reveal, .exhibit-5.reveal { transition-delay: 120ms; }
 
 /* Note dialog */
 .project-note {
@@ -169,6 +170,16 @@
   color: var(--muted);
   border: 1px solid var(--line);
 }
+/* Vertical demo video: as tall as the viewport allows, centred in the note. */
+.note-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(560px, 62dvh);
+  margin: 0 auto 28px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
 .note-kicker { display: block; padding-right: 20px; font: 12px "IBM Plex Mono", monospace; color: var(--muted); margin-bottom: 20px; }
 .project-note h2 { font-size: clamp(30px, 4vw, 44px); }
 .note-description { font-size: 15px; line-height: 1.8; margin: 24px 0; }
@@ -182,15 +193,15 @@
 
 @media (max-width: 760px) {
   .gallery { grid-template-columns: 1fr; row-gap: 64px; padding: 18px 12px 40px; }
-  .exhibit-1, .exhibit-2, .exhibit-3, .exhibit-4 { grid-column: 1 / -1; margin-top: 0; }
-  .exhibit-1 .exhibit-art, .exhibit-4 .exhibit-art, .exhibit-art { aspect-ratio: 4 / 3; }
+  .exhibit-1, .exhibit-2, .exhibit-3, .exhibit-4, .exhibit-5 { grid-column: 1 / -1; margin-top: 0; }
+  .exhibit-1 .exhibit-art, .exhibit-art { aspect-ratio: 4 / 3; }
   .exhibit-frame { padding: 10px; }
   .project-note { padding: 45px 25px 30px; max-height: calc(100dvh - 40px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .exhibit.reveal, .exhibit.reveal.visible { opacity: 1; transform: none; transition: none; }
-  .exhibit-3.reveal { transition-delay: 0ms; }
+  .exhibit-3.reveal, .exhibit-5.reveal { transition-delay: 0ms; }
   .exhibit-frame, .exhibit-photo, .placard-arrow { transition: none; }
   .exhibit-button:hover .placard-arrow, .exhibit-button:focus-visible .placard-arrow { transform: none; }
   .project-note[open] { animation: none; }
