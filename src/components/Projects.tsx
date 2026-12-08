@@ -36,9 +36,9 @@ const projects: Project[] = [
     stack: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Supabase"],
   },
   {
-    category: "Generative UI · Open-Source Fork",
+    category: "Voice-Driven Generative UI · Open-Source Fork",
     cover: "flow",
-    title: "Brain: Generative UI",
+    title: "Brain",
     image: "./assets/brain-ask-view.jpg",
     alt: "Brain's Ask view: a readiness ring, countdowns and weak topics built for the question 'How ready am I for my stats final?'",
     video: {
@@ -48,11 +48,11 @@ const projects: Project[] = [
     },
     github: "https://github.com/7shep/newbrain",
     description:
-      "Brain is a local app over a folder of Markdown notes. It started as Zac Finkelstein's open-source project (github.com/zacfink/brain); I forked it and gave it a UI that builds itself. Type a question into the search bar or say it out loud, and Brain lays out a dashboard for that question from my own notes.",
+      "I gave my fork of Brain, a local Markdown notes app, a UI that builds itself from my voice. I ask a question out loud (or type it), and Brain lays out a dashboard for that exact question from my own notes, with no page designed in advance.",
     problem:
-      "An answer about my notes shouldn't be a wall of text. The Ask view computes progress rings and bars from real numbers in my notes (6 of 8 midterm questions redone is 75%), runs live countdowns to exams that turn amber inside 48 hours, offers reminders I can add to today's tasks in one click, and links the exact notes behind the answer.",
+      "An answer about my notes shouldn't be a wall of text. Each spoken or typed question gets its own view: progress rings and bars computed from real numbers in my notes (6 of 8 midterm questions redone is 75%), live countdowns to exams that turn amber inside 48 hours, reminders I can add to today's tasks in one click, and links to the exact notes behind the answer.",
     role:
-      "The note format, the local app and its AI chat come from the original project, not me. On top of the fork I built the generative Ask view: the stat cards, rings, bars, countdowns, related notes, reminders and mood tint, plus three layouts switchable in Settings (a bento grid, a full-width spread, and a hub with panels around the answer). One skill file shapes every view, typed or spoken, so changing how it builds dashboards means editing one Markdown file. The model can only read my notes, and the server re-checks everything it returns before anything is drawn.",
+      "Brain started as Zac Finkelstein's open-source project (github.com/zacfink/brain); the note format, the local app and its AI chat are his work. I added the voice-driven generative UI on top: a mic button that connects my voice-controls listener and sends what I say to every open Brain tab; the generated Ask view with its stat cards, rings, bars, countdowns, related notes, reminders and mood tint; and three layouts switchable in Settings (a bento grid, a full-width spread, and a hub). One skill file shapes every view, spoken or typed, so changing how it builds dashboards means editing one Markdown file. The model can only read my notes, and the server re-checks everything it returns before anything is drawn.",
     stack: ["Python", "JavaScript", "HTML / CSS", "Markdown"],
   },
   {
