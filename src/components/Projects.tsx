@@ -39,8 +39,9 @@ const projects: Project[] = [
     category: "Voice-Driven Generative UI · Open-Source Fork",
     cover: "flow",
     title: "Brain",
-    image: "./assets/brain-ask-view.jpg",
-    alt: "Brain's Ask view: a readiness ring, countdowns and weak topics built for the question 'How ready am I for my stats final?'",
+    image: "./assets/brain-logo.svg",
+    imageFit: "contain",
+    alt: "Brain logo: a dark serif B on a rounded orange square",
     video: {
       src: "./assets/brain-generative-ui.mp4",
       poster: "./assets/brain-generative-ui-poster.jpg",
