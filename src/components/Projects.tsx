@@ -14,6 +14,8 @@ export type Project = {
   cover: "flow" | "grid" | "contour" | "code";
   /** "contain" shows a logo whole instead of cropping it to fill the frame. */
   imageFit?: "cover" | "contain";
+  /** A demo video shown in the project note in place of the image. */
+  video?: { src: string; poster: string; label: string };
 };
 
 const projects: Project[] = [
@@ -32,6 +34,26 @@ const projects: Project[] = [
       "The club needed a full overhaul of its website to make it modern, responsive, and better at showcasing its events, projects, and resources for students interested in web development.",
     role: "Revamped the entire site alongside one other club member. I owned the backend architecture and database design, and built the front end with React and Tailwind CSS.",
     stack: ["TypeScript", "React 19", "Tailwind CSS", "Vite", "Supabase"],
+  },
+  {
+    category: "Generative UI · Open-Source Fork",
+    cover: "flow",
+    title: "Brain: Generative UI",
+    image: "./assets/brain-ask-view.jpg",
+    alt: "Brain's Ask view: a readiness ring, countdowns and weak topics built for the question 'How ready am I for my stats final?'",
+    video: {
+      src: "./assets/brain-generative-ui.mp4",
+      poster: "./assets/brain-generative-ui-poster.jpg",
+      label: "Demo: asking Brain a question, the dashboard it builds, and switching between its three layouts",
+    },
+    github: "https://github.com/7shep/newbrain",
+    description:
+      "Brain is a local app over a folder of Markdown notes. It started as Zac Finkelstein's open-source project (github.com/zacfink/brain); I forked it and gave it a UI that builds itself. Type a question into the search bar or say it out loud, and Brain lays out a dashboard for that question from my own notes.",
+    problem:
+      "An answer about my notes shouldn't be a wall of text. The Ask view computes progress rings and bars from real numbers in my notes (6 of 8 midterm questions redone is 75%), runs live countdowns to exams that turn amber inside 48 hours, offers reminders I can add to today's tasks in one click, and links the exact notes behind the answer.",
+    role:
+      "The note format, the local app and its AI chat come from the original project, not me. On top of the fork I built the generative Ask view: the stat cards, rings, bars, countdowns, related notes, reminders and mood tint, plus three layouts switchable in Settings (a bento grid, a full-width spread, and a hub with panels around the answer). One skill file shapes every view, typed or spoken, so changing how it builds dashboards means editing one Markdown file. The model can only read my notes, and the server re-checks everything it returns before anything is drawn.",
+    stack: ["Python", "JavaScript", "HTML / CSS", "Markdown"],
   },
   {
     category: "Agent Tooling · Open Source",
